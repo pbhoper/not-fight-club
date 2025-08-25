@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fight Club Ultimate</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-container">
+      <div class="cyber-grid"></div>
+      <div class="animated-background"></div>
+    </div>
+    <div id="app" class="app-container">
+      <div id="registration-page" class="page active">
+        <div class="registration-container">
+          <div class="registration-card glass-effect">
+            <div class="registration-header">
+              <div class="logo-icon rotating">⚡</div>
+              <h1 class="gradient-text">FIGHT CLUB</h1>
+              <p>Initialize User Profile</p>
+            </div>
+            <div id="name-step" class="registration-step active">
+              <div class="input-group">
+                <label for="player-name">🖥️ Username</label>
+                <input
+                  type="text"
+                  id="player-name"
+                  placeholder="Enter your name..."
+                  maxlength="20"
+                />
+              </div>
+              <button id="name-submit" class="btn-primary" disabled>
+                💾 Continue
+              </button>
+            </div>
+            <div id="avatar-step" class="registration-step">
+              <div class="avatar-selection">
+                <label>👤 Choose Avatar</label>
+                <div class="current-avatar">
+                  <div id="selected-avatar" class="avatar-large">🤖</div>
+                </div>
+                <div class="avatar-grid" id="avatar-grid"></div>
+              </div>
+              <button id="complete-registration" class="btn-primary">
+                🛡️ Start Game
+              </button>
+              <button id="back-to-name" class="btn-secondary">← Back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="home-page" class="page">
+        <div class="home-container">
+          <div class="home-header">
+            <h1 class="main-title gradient-text">FIGHT CLUB</h1>
+            <div class="player-info">
+              <span id="home-avatar" class="player-avatar">🤖</span>
+              <span id="home-name" class="player-name">Player</span>
+              <span id="home-level" class="player-level">Уровень 1</span>
+            </div>
+          </div>
+          <div class="home-content">
+            <div class="stats-card glass-effect">
+              <div class="card-header">
+                <div id="main-avatar" class="avatar-display">🤖</div>
+                <h3 id="main-name">Player</h3>
+              </div>
+              <div class="card-content">
+                <div class="gold-display">
+                  <div class="gold-amount">
+                    💰 <span id="player-gold">100</span>
+                  </div>
+                  <div class="gold-label">Золото</div>
+                </div>
+                <div class="combat-stats">
+                  <div class="stat-box damage">
+                    <div class="stat-value" id="player-damage">25</div>
+                    <div class="stat-label">Урон</div>
+                  </div>
+                  <div class="stat-box health">
+                    <div class="stat-value" id="player-health">100</div>
+                    <div class="stat-label">Здоровье</div>
+                  </div>
+                  <div class="stat-box defense">
+                    <div class="stat-value" id="player-defense">3</div>
+                    <div class="stat-label">Защита</div>
+                  </div>
+                  <div class="stat-box crit">
+                    <div class="stat-value" id="player-crit">15%</div>
+                    <div class="stat-label">Крит</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="battle-card glass-effect">
+              <div class="card-header">
+                <h2>🔥 БОЕВАЯ АРЕНА 🔥</h2>
+              </div>
+              <div class="card-content">
+                <div class="battle-icon floating">⚔️</div>
+                <p>Готовы сразиться с опасными противниками?</p>
+                <button id="start-battle" class="btn-battle">
+                  ⚔️ НАЧАТЬ БОЙ! ⚔️
+                </button>
+              </div>
+            </div>
+            <div class="nav-menu glass-effect">
+              <button
+                class="nav-btn settings-btn"
+                onclick="navigateTo('settings')"
+              >
+                <div class="nav-icon">⚙️</div>
+                <div class="nav-content">
+                  <h4>Настройки</h4>
+                  <p>Изменить имя, аватар и сбросить игру</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="battle-page" class="page">
+        <div class="battle-container">
+          <div class="battle-header glass-effect">
+            <button class="back-btn" onclick="navigateTo('home')">
+              ← Назад
+            </button>
+            <h1>Арена Боя</h1>
+            <div>Ход <span id="battle-turn">1</span></div>
+          </div>
+          <div class="battle-arena">
+            <div class="arena-grid">
+              <div id="player-fighter" class="fighter player-fighter">
+                <div class="fighter-avatar" id="battle-player-avatar">🤖</div>
+                <div class="fighter-info glass-effect">
+                  <h3 id="battle-player-name">Player</h3>
+                  <div class="health-label">
+                    <span>❤️ Здоровье</span>
+                    <span id="player-health-text">100/100</span>
+                  </div>
+                  <div class="health-progress">
+                    <div
+                      id="player-health-bar"
+                      class="health-fill"
+                      style="width: 100%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="vs-center">
+                <div class="vs-lightning pulsing">⚡</div>
+                <div class="vs-text">VS</div>
+              </div>
+              <div id="enemy-fighter" class="fighter enemy-fighter">
+                <div class="fighter-avatar" id="battle-enemy-avatar">🕷️</div>
+                <div class="fighter-info glass-effect">
+                  <h3 id="battle-enemy-name">Enemy</h3>
+                  <div class="health-label">
+                    <span>❤️ Здоровье</span>
+                    <span id="enemy-health-text">80/80</span>
+                  </div>
+                  <div class="health-progress">
+                    <div
+                      id="enemy-health-bar"
+                      class="health-fill enemy-health"
+                      style="width: 100%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="battle-controls glass-effect">
+            <div class="battle-actions">
+              <div class="control-section">
+                <h3>⚔️ Зона атаки</h3>
+                <div class="zone-buttons" id="attack-zones">
+                  <button class="zone-btn" data-zone="head">🎯 Голова</button>
+                  <button class="zone-btn" data-zone="body">🛡️ Тело</button>
+                  <button class="zone-btn" data-zone="legs">🦵 Ноги</button>
+                </div>
+              </div>
+              <div class="control-section">
+                <h3>🛡️ Зоны защиты (2)</h3>
+                <div class="zone-buttons" id="defense-zones">
+                  <button class="zone-btn" data-zone="head">🎯 Голова</button>
+                  <button class="zone-btn" data-zone="body">🛡️ Тело</button>
+                  <button class="zone-btn" data-zone="legs">🦵 Ноги</button>
+                </div>
+                <p>Выбрано: <span id="defense-count">0</span>/2</p>
+              </div>
+            </div>
+            <button id="attack-button" class="btn-attack" disabled>
+              Выберите зоны атаки и защиты
+            </button>
+            <div id="game-over" class="game-over hidden">
+              <div class="game-over-content glass-effect">
+                <div id="victory-icon" class="result-icon">🏆</div>
+                <h2 id="battle-result">ПОБЕДА!</h2>
+                <div id="battle-summary"></div>
+                <button id="battle-continue" class="btn-primary">
+                  Продолжить
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="battle-log glass-effect">
+            <h3>📜 Лог боя</h3>
+            <div id="battle-log-content" class="log-content">
+              <div class="log-entry">Бой начался!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="settings-page" class="page">
+        <div class="settings-container">
+          <div class="page-header">
+            <button class="back-btn" onclick="navigateTo('home')">
+              ← Назад
+            </button>
+            <h1>⚙️ Настройки</h1>
+          </div>
+          <div class="settings-card glass-effect">
+            <div class="card-header">
+              <h2>Настройки игрока</h2>
+            </div>
+            <div class="card-content">
+              <div class="settings-section">
+                <h3>👤 Имя персонажа</h3>
+                <div class="name-change">
+                  <div class="name-input-group">
+                    <input
+                      type="text"
+                      id="new-name"
+                      placeholder="Введите новое имя"
+                      maxlength="20"
+                    />
+                    <button id="save-name" class="btn-primary" disabled>
+                      💾 Сохранить
+                    </button>
+                  </div>
+                  <p>Текущее имя: <span id="current-name">Player</span></p>
+                </div>
+              </div>
+              <hr
+                style="
+                  border: none;
+                  border-top: 1px solid var(--border);
+                  margin: 2rem 0;
+                "
+              />
+              <div class="settings-section">
+                <h3>🎭 Аватар персонажа</h3>
+                <div class="avatar-change">
+                  <div class="current-avatar-display">
+                    <div id="current-avatar" class="current-avatar">🤖</div>
+                    <p>Текущий аватар</p>
+                  </div>
+                  <div
+                    class="avatar-grid-settings"
+                    id="avatar-grid-settings"
+                  ></div>
+                  <button id="save-avatar" class="btn-primary" disabled>
+                    🎭 Сохранить аватар
+                  </button>
+                </div>
+              </div>
+              <hr
+                style="
+                  border: none;
+                  border-top: 1px solid var(--border);
+                  margin: 2rem 0;
+                "
+              />
+              <div class="settings-section">
+                <h4 style="color: var(--neon-red); margin-bottom: 1rem">
+                  ⚠️ Опасная зона
+                </h4>
+                <button
+                  id="reset-game"
+                  class="btn-secondary"
+                  style="
+                    background: var(--destructive);
+                    color: var(--destructive-foreground);
+                  "
+                >
+                  🔄 Сбросить игру
+                </button>
+                <p
+                  style="
+                    font-size: 0.8rem;
+                    color: var(--muted-foreground);
+                    margin-top: 0.5rem;
+                  "
+                >
+                  Это действие удалит все ваши данные!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
